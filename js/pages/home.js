@@ -38,55 +38,67 @@ function renderFeaturedProperties() {
 }
 
 function renderCategories() {
-  const container = document.getElementById('category-mosaic');
-  if (!container) return;
-
-  const layoutClasses = [
-    'category-tile--hero',
-    'category-tile--tall',
-    'category-tile--third',
-    'category-tile--third',
-    'category-tile--third',
-  ];
+  const listEl = document.getElementById('category-index-list');
+  const previewImg = document.getElementById('category-preview-img');
+  const previewCaption = document.getElementById('category-preview-caption');
+  if (!listEl) return;
 
   const fragment = document.createDocumentFragment();
+
+  const updatePreview = (cat, activeRow) => {
+    listEl.querySelectorAll('.category-index__row').forEach((row) => {
+      row.classList.toggle('is-active', row === activeRow);
+    });
+    if (!previewImg) return;
+    const nextSrc = resolvePath(cat.image);
+    if (previewImg.getAttribute('src') === nextSrc) return;
+
+    previewImg.classList.add('is-switching');
+    setTimeout(() => {
+      previewImg.src = nextSrc;
+      previewImg.alt = `${cat.name} — ${cat.description}`;
+      if (previewCaption) {
+        previewCaption.textContent = `${cat.index} · ${cat.name}`;
+      }
+      previewImg.classList.remove('is-switching');
+    }, 150);
+  };
 
   PROPERTY_CATEGORIES.forEach((cat, idx) => {
     const count = PROPERTIES.filter((p) => p.category === cat.name).length;
     const href = resolvePath(`pages/properties.html?category=${encodeURIComponent(cat.name)}`);
-    const tile = document.createElement('a');
-    tile.href = href;
-    tile.className = `category-tile ${layoutClasses[idx] || ''}`;
-    tile.dataset.batchItem = '';
+    const row = document.createElement('a');
+    row.href = href;
+    row.className = `category-index__row ${idx === 0 ? 'is-active' : ''}`;
+    row.dataset.batchItem = '';
 
-    tile.innerHTML = `
-      <img
-        src="${resolvePath(cat.image)}"
-        alt="${cat.name} — ${cat.description}"
-        class="category-tile__img"
-        width="1000"
-        height="750"
-        loading="lazy"
-        decoding="async"
-      />
-      <div class="category-tile__scrim" aria-hidden="true"></div>
-      <div class="category-tile__content">
-        <div>
-          <span class="category-tile__index">${cat.index}</span>
-          <h3 class="category-tile__title">${cat.name}</h3>
-          <p class="category-tile__count">${count} Curated ${count === 1 ? 'Residence' : 'Residences'}</p>
-        </div>
-        <span class="category-tile__arrow" aria-hidden="true">
-          ${iconMarkup('arrowRight')}
-        </span>
+    row.innerHTML = `
+      <span class="category-index__num">${cat.index}</span>
+      <div>
+        <h3 class="category-index__name">${cat.name}</h3>
+        <p class="category-index__desc">${cat.description}</p>
+      </div>
+      <div class="category-index__meta">
+        <span class="tabular-nums">${count} ${count === 1 ? 'Residence' : 'Residences'}</span>
+        ${iconMarkup('arrowRight')}
       </div>
     `;
 
-    attachImageFallback(tile.querySelector('img'));
-    fragment.appendChild(tile);
+    row.addEventListener('mouseenter', () => updatePreview(cat, row));
+    row.addEventListener('focus', () => updatePreview(cat, row));
+    fragment.appendChild(row);
   });
 
-  container.appendChild(fragment);
+  listEl.appendChild(fragment);
+
+  if (previewImg && PROPERTY_CATEGORIES[0]) {
+    previewImg.src = resolvePath(PROPERTY_CATEGORIES[0].image);
+    previewImg.alt = `${PROPERTY_CATEGORIES[0].name} — ${PROPERTY_CATEGORIES[0].description}`;
+    attachImageFallback(previewImg);
+    if (previewCaption) {
+      previewCaption.textContent = `${PROPERTY_CATEGORIES[0].index} · ${PROPERTY_CATEGORIES[0].name}`;
+    }
+  }
 }
 
 function initHeroSearch() {

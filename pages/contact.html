@@ -6,7 +6,7 @@
   <title>Contact Studio — EstateHub</title>
   <meta
     name="description"
-    content="Reach the EstateHub demonstration advisory studio or test the validated client-side inquiry experience."
+    content="Reach the EstateHub demonstration advisory studio or test the validated client-side editorial inquiry experience."
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,20 +30,33 @@
   <div id="site-header-mount"></div>
 
   <main id="main-content">
-    <section class="page-hero">
-      <div class="container">
-        <span class="eyebrow">Advisory Studio</span>
-        <h1 class="page-hero__title">Start a Conversation</h1>
-        <p class="page-hero__lead">
-          Questions about the architectural portfolio or this frontend showcase? Use the validated
-          demonstration inquiry form below.
-        </p>
+    <!-- SPLIT EDITORIAL STUDIO MASTHEAD WITH PHOTOGRAPH -->
+    <section class="contact-masthead">
+      <div class="container contact-masthead__grid">
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <span class="eyebrow">Advisory Studio</span>
+          <h1 class="page-hero__title" style="margin-top: 0;">Start a Conversation</h1>
+          <p class="page-hero__lead" style="margin-top: 0;">
+            Questions about the architectural portfolio or this frontend showcase? Reach our
+            demonstration desks or test the validated inquiry form below.
+          </p>
+        </div>
+
+        <figure class="contact-masthead__plate">
+          <img
+            src="../assets/images/prop-commercial-gallery.jpg"
+            alt="Fluted limestone and bronze-glazed EstateHub studio building with olive tree courtyard"
+            width="1200"
+            height="750"
+          />
+        </figure>
       </div>
     </section>
 
+    <!-- OPEN HAIRLINE EDITORIAL SPREAD -->
     <section class="section">
       <div class="container contact-grid">
-        <div style="display: flex; flex-direction: column; gap: 1.5rem;" data-reveal>
+        <div style="display: flex; flex-direction: column; gap: 1.75rem;" data-reveal>
           <div class="form-notice">
             <strong>Frontend Demonstration Notice:</strong> EstateHub is a portfolio and design
             showcase. Submitting this form validates your inputs locally in the browser and does
@@ -52,7 +65,7 @@
 
           <div class="contact-card">
             <span class="field__label">Zurich Desk (Sample)</span>
-            <p style="font-family: var(--font-serif); font-size: 1.25rem; color: var(--color-forest);">
+            <p style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--color-forest);">
               Talstrasse 82, 8001 Zürich
             </p>
             <p style="font-size: var(--text-sm); color: var(--ink-secondary);">
@@ -62,7 +75,7 @@
 
           <div class="contact-card">
             <span class="field__label">Lisbon Desk (Sample)</span>
-            <p style="font-family: var(--font-serif); font-size: 1.25rem; color: var(--color-forest);">
+            <p style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--color-forest);">
               Rua Dom Pedro V 44, Príncipe Real
             </p>
             <p style="font-size: var(--text-sm); color: var(--ink-secondary);">
@@ -81,17 +94,18 @@
           </div>
         </div>
 
-        <div class="inquiry-panel" data-reveal>
-          <h2 style="font-size: 1.75rem;">Send a Demonstration Inquiry</h2>
+        <div data-reveal style="padding-top: 0.25rem;">
+          <span class="eyebrow">Correspondence</span>
+          <h2 style="font-size: 2rem; margin-top: 0.65rem; margin-bottom: 1.75rem;">Send a Demonstration Inquiry</h2>
 
-          <form id="contact-form" novalidate style="display: flex; flex-direction: column; gap: 1rem;">
+          <form id="contact-form" class="editorial-form" novalidate style="display: flex; flex-direction: column; gap: 1.25rem;">
             <div class="field">
               <label class="field__label" for="contact-name">Full Name *</label>
               <input class="field__input" id="contact-name" name="name" type="text" required />
               <span class="field__error" data-error-for="contact-name"></span>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1.25rem;">
               <div class="field">
                 <label class="field__label" for="contact-email">Email Address *</label>
                 <input class="field__input" id="contact-email" name="email" type="email" required />
@@ -123,16 +137,18 @@
                 class="field__textarea"
                 id="contact-message"
                 name="message"
-                rows="5"
+                rows="4"
                 placeholder="Tell us about your architectural preferences or questions..."
                 required
               ></textarea>
               <span class="field__error" data-error-for="contact-message"></span>
             </div>
 
-            <button type="submit" class="btn btn--primary" style="width: 100%; margin-top: 0.25rem;">
-              Validate &amp; Submit Demo Message
-            </button>
+            <div style="padding-top: 0.5rem;">
+              <button type="submit" class="btn btn--primary">
+                Validate &amp; Submit Demo Message
+              </button>
+            </div>
           </form>
 
           <div class="form-success" id="contact-success" hidden role="status">

@@ -6,7 +6,7 @@
   <title>Property Details — EstateHub</title>
   <meta
     name="description"
-    content="Architectural specifications, image gallery, amenities, and demonstration inquiry for EstateHub residences."
+    content="Architectural publication monograph, image gallery, specifications, and demonstration inquiry for EstateHub residences."
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,9 +45,20 @@
       </div>
     </section>
 
-    <div id="property-details-root">
-      <section class="details-hero">
-        <div class="container">
+    <article id="property-details-root">
+      <!-- FULL-BLEED PUBLICATION COVER -->
+      <section class="pub-cover" aria-label="Residence Cover Plate">
+        <img
+          id="gallery-main-img"
+          class="pub-cover__img gallery-main__img"
+          src=""
+          alt=""
+          width="1920"
+          height="1080"
+        />
+        <div class="pub-cover__scrim" aria-hidden="true"></div>
+
+        <div class="container pub-cover__inner">
           <nav class="breadcrumbs" aria-label="Breadcrumb">
             <a href="../index.html">Home</a>
             <span aria-hidden="true">/</span>
@@ -56,110 +67,112 @@
             <span id="crumb-title" aria-current="page">Residence</span>
           </nav>
 
-          <div class="details-header">
-            <div>
-              <span class="eyebrow" id="detail-category">Category</span>
-              <h1 class="page-hero__title" id="detail-title" style="margin-top: 0.6rem;">Loading Residence...</h1>
-              <p id="detail-location" style="color: var(--ink-secondary); margin-top: 0.5rem;"></p>
+          <div class="pub-cover__bottom">
+            <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+              <span class="eyebrow eyebrow--light" id="detail-category">Category</span>
+              <h1 id="detail-title" style="font-size: var(--text-hero); color: var(--color-white); max-width: 16ch;">Loading Residence...</h1>
+              <p id="detail-location" style="font-size: var(--text-md); color: var(--ink-inverse-soft);"></p>
             </div>
 
-            <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem;">
-              <div style="display: flex; align-items: baseline; gap: 1rem;">
-                <span class="font-serif tabular-nums" id="detail-price" style="font-size: clamp(1.75rem, 3vw, 2.5rem); color: var(--color-forest);"></span>
-                <span class="tabular-nums" id="detail-ref" style="font-size: var(--text-xs); color: var(--ink-muted); letter-spacing: 0.08em;"></span>
+            <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 0.9rem;">
+              <div>
+                <div class="font-serif tabular-nums" id="detail-price" style="font-size: clamp(1.85rem, 3vw, 2.75rem); color: var(--color-white);"></div>
+                <div class="tabular-nums" id="detail-ref" style="font-size: var(--text-xs); color: var(--color-gold); letter-spacing: 0.12em; text-transform: uppercase;"></div>
               </div>
-              <button type="button" class="btn btn--outline" id="detail-save-btn" aria-pressed="false">
-                Save Property
-              </button>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                <button type="button" class="btn btn--gold" id="gallery-expand-btn">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                  <span>Full Gallery</span>
+                </button>
+                <button type="button" class="btn btn--outline-light" id="detail-save-btn" aria-pressed="false">
+                  Save Property
+                </button>
+              </div>
             </div>
-          </div>
-
-          <div class="details-gallery">
-            <div class="gallery-main">
-              <img
-                id="gallery-main-img"
-                class="gallery-main__img"
-                src=""
-                alt=""
-                width="1280"
-                height="800"
-                style="cursor: zoom-in;"
-              />
-              <button type="button" class="gallery-main__expand" id="gallery-expand-btn">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
-                <span>Open Lightbox</span>
-              </button>
-            </div>
-
-            <div class="gallery-thumbs" id="gallery-thumbs" aria-label="Property image thumbnails"></div>
           </div>
         </div>
       </section>
 
-      <section class="section--compact">
-        <div class="container details-body-grid">
+      <!-- HORIZONTAL CONTACT SHEET FILMSTRIP -->
+      <div class="container">
+        <div class="pub-contact-sheet" id="gallery-thumbs" aria-label="Property image contact sheet"></div>
+      </div>
+
+      <!-- MONOGRAPH PUBLICATION SPREAD -->
+      <section class="pub-spread" aria-label="Architectural Monograph">
+        <p class="pub-lead" id="detail-description"></p>
+
+        <div class="pub-facts">
           <div>
-            <div class="spec-bar">
-              <div>
-                <div class="field__label">Bedrooms</div>
-                <div class="font-serif tabular-nums" id="spec-beds" style="font-size: 1.35rem; margin-top: 0.25rem;"></div>
-              </div>
-              <div>
-                <div class="field__label">Bathrooms</div>
-                <div class="font-serif tabular-nums" id="spec-baths" style="font-size: 1.35rem; margin-top: 0.25rem;"></div>
-              </div>
-              <div>
-                <div class="field__label">Floor Area</div>
-                <div class="font-serif tabular-nums" id="spec-area" style="font-size: 1.2rem; margin-top: 0.25rem;"></div>
-              </div>
-              <div>
-                <div class="field__label">Listing Status</div>
-                <div class="font-serif" id="spec-status" style="font-size: 1.35rem; margin-top: 0.25rem;"></div>
-              </div>
-            </div>
+            <div class="field__label">Bedrooms</div>
+            <div class="font-serif tabular-nums" id="spec-beds" style="font-size: 1.45rem; margin-top: 0.25rem; color: var(--color-forest);"></div>
+          </div>
+          <div>
+            <div class="field__label">Bathrooms</div>
+            <div class="font-serif tabular-nums" id="spec-baths" style="font-size: 1.45rem; margin-top: 0.25rem; color: var(--color-forest);"></div>
+          </div>
+          <div>
+            <div class="field__label">Floor Area</div>
+            <div class="font-serif tabular-nums" id="spec-area" style="font-size: 1.25rem; margin-top: 0.25rem; color: var(--color-forest);"></div>
+          </div>
+          <div>
+            <div class="field__label">Listing Status</div>
+            <div class="font-serif" id="spec-status" style="font-size: 1.45rem; margin-top: 0.25rem; color: var(--color-forest);"></div>
+          </div>
+          <div>
+            <div class="field__label">Architecture Studio</div>
+            <div id="detail-architect" style="font-size: var(--text-sm); margin-top: 0.4rem; color: var(--ink-primary);"></div>
+          </div>
+          <div>
+            <div class="field__label">Completion Year</div>
+            <div id="detail-year" class="tabular-nums" style="font-size: var(--text-sm); margin-top: 0.4rem; color: var(--ink-primary);"></div>
+          </div>
+        </div>
 
-            <div style="display: flex; flex-direction: column; gap: 2rem;">
-              <div>
-                <h2 style="font-size: 1.75rem; margin-bottom: 0.85rem;">Architectural Overview</h2>
-                <p id="detail-description" style="color: var(--ink-secondary); line-height: 1.75;"></p>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin-top: 1.25rem; padding: 1rem 0; border-top: 1px solid var(--border-subtle);">
-                  <div>
-                    <div class="field__label">Architecture Studio</div>
-                    <div id="detail-architect" style="font-size: var(--text-sm); margin-top: 0.25rem;"></div>
-                  </div>
-                  <div>
-                    <div class="field__label">Completion Year</div>
-                    <div id="detail-year" class="tabular-nums" style="font-size: var(--text-sm); margin-top: 0.25rem;"></div>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <h2 style="font-size: 1.75rem;">Notable Features</h2>
-                <ul class="feature-list" id="detail-features"></ul>
-              </div>
-
-              <div>
-                <h2 style="font-size: 1.75rem; margin-bottom: 0.85rem;">Amenities</h2>
-                <div id="detail-amenities" style="display: flex; flex-wrap: wrap; gap: 0.55rem;"></div>
-              </div>
-
-              <div>
-                <h2 style="font-size: 1.75rem; margin-bottom: 0.75rem;">Location &amp; Setting</h2>
-                <p id="detail-neighborhood" style="color: var(--ink-secondary); line-height: 1.75;"></p>
-              </div>
-            </div>
+        <div style="display: flex; flex-direction: column; gap: 3rem;">
+          <div>
+            <span class="eyebrow">Specification Ledger</span>
+            <h2 style="font-size: 1.85rem; margin-top: 0.5rem;">Notable Features</h2>
+            <ul class="feature-list" id="detail-features"></ul>
           </div>
 
-          <aside class="inquiry-panel" aria-labelledby="inquiry-heading">
+          <div>
+            <span class="eyebrow">Living Standards</span>
+            <h2 style="font-size: 1.85rem; margin-top: 0.5rem; margin-bottom: 1rem;">Amenities</h2>
+            <div id="detail-amenities" style="display: flex; flex-wrap: wrap; gap: 0.6rem;"></div>
+          </div>
+
+          <div style="border-left: 2px solid var(--color-gold); padding-left: 1.5rem;">
+            <span class="eyebrow">Context</span>
+            <h2 style="font-size: 1.85rem; margin-top: 0.5rem; margin-bottom: 0.65rem;">Location &amp; Setting</h2>
+            <p id="detail-neighborhood" style="color: var(--ink-secondary); line-height: 1.75; max-width: 58ch;"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FULL-WIDTH QUIET DOSSIER INQUIRY BAND -->
+      <section class="pub-inquiry-band" aria-labelledby="inquiry-heading">
+        <div class="container pub-inquiry-grid">
+          <div style="display: flex; flex-direction: column; gap: 1.25rem;">
             <span class="eyebrow">Private Viewing (Demo)</span>
-            <h2 id="inquiry-heading" style="font-size: 1.6rem;">Request Residence Dossier</h2>
+            <h2 id="inquiry-heading" class="section-title">Request Residence Dossier</h2>
+            <p style="color: var(--ink-secondary); max-width: 44ch; line-height: 1.7;">
+              Review floorplan notes, neighborhood briefs, and seasonal light studies. Submit your
+              message to test the client-side validation flow.
+            </p>
             <p class="form-notice">
               Demonstration Notice: This frontend form validates your input locally and does not
               transmit real inquiries to a brokerage.
             </p>
+          </div>
 
-            <form id="property-inquiry-form" novalidate style="display: flex; flex-direction: column; gap: 1rem;">
+          <form
+            id="property-inquiry-form"
+            class="editorial-form"
+            novalidate
+            style="display: flex; flex-direction: column; gap: 1.1rem;"
+          >
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1.25rem;">
               <div class="field">
                 <label class="field__label" for="inq-name">Full Name</label>
                 <input class="field__input" id="inq-name" name="name" type="text" required />
@@ -170,33 +183,35 @@
                 <input class="field__input" id="inq-email" name="email" type="email" required />
                 <span class="field__error" data-error-for="inq-email"></span>
               </div>
-              <div class="field">
-                <label class="field__label" for="inq-message">Message</label>
-                <textarea
-                  class="field__textarea"
-                  id="inq-message"
-                  name="message"
-                  rows="4"
-                  placeholder="Share preferred viewing dates or dossier questions..."
-                  required
-                ></textarea>
-                <span class="field__error" data-error-for="inq-message"></span>
-              </div>
-              <button type="submit" class="btn btn--primary" style="width: 100%;">
+            </div>
+            <div class="field">
+              <label class="field__label" for="inq-message">Message</label>
+              <textarea
+                class="field__textarea"
+                id="inq-message"
+                name="message"
+                rows="4"
+                placeholder="Share preferred viewing dates or dossier questions..."
+                required
+              ></textarea>
+              <span class="field__error" data-error-for="inq-message"></span>
+            </div>
+            <div>
+              <button type="submit" class="btn btn--primary">
                 Submit Demonstration Inquiry
               </button>
-            </form>
+            </div>
+          </form>
 
-            <div class="form-success" id="property-inquiry-success" hidden role="status"></div>
-          </aside>
+          <div class="form-success" id="property-inquiry-success" hidden role="status"></div>
         </div>
       </section>
 
-      <section class="section section--cream" aria-labelledby="similar-heading">
+      <section class="section" aria-labelledby="similar-heading">
         <div class="container">
           <div class="section-header section-header--split">
             <div>
-              <span class="eyebrow">Continue Exploring</span>
+              <span class="eyebrow">Continue Reading</span>
               <h2 class="section-title" id="similar-heading">Similar Residences</h2>
             </div>
             <a href="properties.html" class="btn btn--outline">View All Properties</a>
@@ -204,7 +219,7 @@
           <div class="property-grid property-grid--3" id="similar-properties-grid"></div>
         </div>
       </section>
-    </div>
+    </article>
   </main>
 
   <!-- Native Accessible Lightbox -->

@@ -11,7 +11,7 @@ import { initContactPage } from './pages/contact.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
   const page = document.body.dataset.page || 'home';
-  const overHero = page === 'home';
+  const overHero = page === 'home' || page === 'property-details';
 
   renderSiteChrome({ activePage: page, overHero });
 

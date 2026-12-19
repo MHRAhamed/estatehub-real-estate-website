@@ -130,23 +130,35 @@
       </div>
     </section>
 
-    <!-- SECTION 3: BRAND INTRODUCTION -->
+    <!-- SECTION 3: BRAND INTRODUCTION (DUAL-PLATE MONOGRAPH SPREAD) -->
     <section class="section" aria-labelledby="intro-heading">
       <div class="container editorial-split">
         <div class="editorial-split__media" data-reveal>
-          <div class="editorial-split__frame media-reveal" data-media-reveal>
-            <img
-              src="assets/images/editorial-atrium.jpg"
-              alt="Sunlit double-height travertine and warm oak atrium with sculptural curved staircase"
-              width="900"
-              height="1200"
-              loading="lazy"
-              decoding="async"
-            />
+          <div class="intro-plates">
+            <div class="intro-plates__primary media-reveal" data-media-reveal>
+              <img
+                src="assets/images/editorial-atrium.jpg"
+                alt="Sunlit double-height travertine and warm oak atrium with sculptural curved staircase"
+                width="900"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="intro-plates__secondary">
+              <img
+                src="assets/images/prop-villa-courtyard.jpg"
+                alt="Warm sandstone courtyard estate with olive trees and sunken mineral pool"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
           </div>
           <div class="editorial-split__caption">
             <span>Plate 01 — Material &amp; Light</span>
-            <span>Travertine &amp; White Oak</span>
+            <span>Travertine, Limewash &amp; Olive</span>
           </div>
         </div>
 
@@ -205,23 +217,38 @@
           </a>
         </div>
 
-        <div class="property-grid property-grid--3" id="featured-properties-grid"></div>
+        <div class="featured-showcase" id="featured-properties-grid"></div>
       </div>
     </section>
 
-    <!-- SECTION 5: PROPERTY CATEGORIES -->
+    <!-- SECTION 5: PROPERTY CATEGORIES (INTERACTIVE EDITORIAL INDEX) -->
     <section class="section" aria-labelledby="categories-heading">
       <div class="container">
-        <div class="section-header" data-reveal>
-          <span class="eyebrow">By Architectural Typology</span>
-          <h2 class="section-title" id="categories-heading">Explore by Space &amp; Setting</h2>
+        <div class="section-header section-header--split" data-reveal>
+          <div>
+            <span class="eyebrow">By Architectural Typology</span>
+            <h2 class="section-title" id="categories-heading">Explore by Space &amp; Setting</h2>
+          </div>
           <p class="section-lead">
-            Navigate the collection across five distinct architectural expressions, from coastal
-            sanctuaries to flagship commercial studios.
+            Move through five architectural typologies—hover or focus any entry to preview its
+            spatial character.
           </p>
         </div>
 
-        <div class="category-mosaic" id="category-mosaic"></div>
+        <div class="category-index">
+          <nav class="category-index__list" id="category-index-list" aria-label="Property categories"></nav>
+          <figure class="category-index__preview" data-reveal>
+            <img
+              id="category-preview-img"
+              src="assets/images/prop-villa-courtyard.jpg"
+              alt="Luxury Villas preview"
+              width="900"
+              height="1125"
+              loading="lazy"
+            />
+            <figcaption class="category-index__caption" id="category-preview-caption">01 · Luxury Villas</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -256,81 +283,75 @@
       </div>
     </section>
 
-    <!-- SECTION 7: WHY ESTATEHUB -->
+    <!-- SECTION 7: WHY ESTATEHUB (STICKY MANIFESTO LEDGER) -->
     <section class="section" aria-labelledby="why-heading">
-      <div class="container">
-        <div class="section-header section-header--split" data-reveal>
-          <div>
-            <span class="eyebrow">The EstateHub Standard</span>
-            <h2 class="section-title" id="why-heading">Designed for Considered Discovery</h2>
-          </div>
-          <p class="section-lead">
+      <div class="container manifesto-sticky">
+        <div class="manifesto-sticky__head" data-reveal>
+          <span class="eyebrow">The EstateHub Standard</span>
+          <h2 class="section-title" id="why-heading" style="margin-top: 0.9rem;">Designed for Considered Discovery</h2>
+          <p class="section-lead" style="margin-top: 1.15rem;">
             Every interaction is crafted to honor your time—replacing cluttered portals with
             transparent specifications and tactile clarity.
           </p>
         </div>
 
-        <div class="pillars-grid">
-          <article class="pillar-item" data-batch-item>
-            <div class="pillar-item__head">
-              <span class="pillar-item__num">01</span>
-              <svg class="pillar-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>
+        <div class="manifesto-sticky__ledger">
+          <article class="manifesto-row" data-batch-item>
+            <span class="pillar-item__num">01</span>
+            <div style="display: flex; flex-direction: column; gap: 0.45rem;">
+              <h3 class="pillar-item__title">Curated Property Collection</h3>
+              <p class="pillar-item__text">
+                A focused portfolio of architectural villas, penthouses, family homes, and commercial
+                studios chosen for natural light, material honesty, and setting.
+              </p>
             </div>
-            <h3 class="pillar-item__title">Curated Property Collection</h3>
-            <p class="pillar-item__text">
-              A focused portfolio of architectural villas, penthouses, family homes, and commercial
-              studios chosen for natural light, material honesty, and setting.
-            </p>
           </article>
 
-          <article class="pillar-item" data-batch-item>
-            <div class="pillar-item__head">
-              <span class="pillar-item__num">02</span>
-              <svg class="pillar-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <article class="manifesto-row" data-batch-item>
+            <span class="pillar-item__num">02</span>
+            <div style="display: flex; flex-direction: column; gap: 0.45rem;">
+              <h3 class="pillar-item__title">Easy Property Discovery</h3>
+              <p class="pillar-item__text">
+                Multi-facet filtering by location, typology, budget, and bedrooms updates instantly
+                with URL-synced states and persistent shortlist saving.
+              </p>
             </div>
-            <h3 class="pillar-item__title">Easy Property Discovery</h3>
-            <p class="pillar-item__text">
-              Multi-facet filtering by location, typology, budget, and bedrooms updates instantly
-              with URL-synced states and persistent shortlist saving.
-            </p>
           </article>
 
-          <article class="pillar-item" data-batch-item>
-            <div class="pillar-item__head">
-              <span class="pillar-item__num">03</span>
-              <svg class="pillar-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+          <article class="manifesto-row" data-batch-item>
+            <span class="pillar-item__num">03</span>
+            <div style="display: flex; flex-direction: column; gap: 0.45rem;">
+              <h3 class="pillar-item__title">Detailed Property Information</h3>
+              <p class="pillar-item__text">
+                Clear reference IDs, metric and imperial floor areas, architectural credits,
+                neighborhood context, and full-screen gallery inspections.
+              </p>
             </div>
-            <h3 class="pillar-item__title">Detailed Property Information</h3>
-            <p class="pillar-item__text">
-              Clear reference IDs, metric and imperial floor areas, architectural credits,
-              neighborhood context, and full-screen gallery inspections.
-            </p>
           </article>
 
-          <article class="pillar-item" data-batch-item>
-            <div class="pillar-item__head">
-              <span class="pillar-item__num">04</span>
-              <svg class="pillar-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <article class="manifesto-row" data-batch-item>
+            <span class="pillar-item__num">04</span>
+            <div style="display: flex; flex-direction: column; gap: 0.45rem;">
+              <h3 class="pillar-item__title">Premium Browsing Experience</h3>
+              <p class="pillar-item__text">
+                Calm editorial typography, warm stone surfaces, accessible keyboard controls, and
+                purposeful motion tuned for every screen size.
+              </p>
             </div>
-            <h3 class="pillar-item__title">Premium Browsing Experience</h3>
-            <p class="pillar-item__text">
-              Calm editorial typography, warm stone surfaces, accessible keyboard controls, and
-              purposeful motion tuned for every screen size.
-            </p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 8: TESTIMONIALS -->
+    <!-- SECTION 8: TESTIMONIALS (CENTERED MONOGRAPH STAGE) -->
     <section class="section section--cream" aria-labelledby="testimonials-heading">
       <div class="container">
-        <div class="section-header" data-reveal>
+        <div style="text-align: center; margin-bottom: 1.5rem;" data-reveal>
           <span class="eyebrow">Sample Client Perspectives</span>
-          <h2 class="section-title" id="testimonials-heading">Reflections on Space</h2>
+          <h2 class="sr-only" id="testimonials-heading">Reflections on Space</h2>
         </div>
 
-        <div class="testimonial-stage" data-reveal>
+        <div class="testimonial-monograph" data-reveal>
           <blockquote class="testimonial-quote" id="testimonial-quote">
             “EstateHub presented every home with the restraint and clarity of an architectural monograph. Comparing natural light, proportions, and materials felt effortless.”
           </blockquote>
@@ -355,21 +376,33 @@
       </div>
     </section>
 
-    <!-- SECTION 9: FINAL CTA -->
+    <!-- SECTION 9: FINAL CTA (ASYMMETRIC CLOSING SPREAD) -->
     <section class="section section--forest" aria-labelledby="final-cta-heading">
-      <div class="container final-cta" data-reveal>
-        <span class="eyebrow eyebrow--light">Begin Your Search</span>
-        <h2 class="final-cta__title" id="final-cta-heading">
-          Your next chapter starts with the right place.
-        </h2>
-        <p style="color: var(--ink-inverse-soft); max-width: 46ch;">
-          Explore the complete architectural catalogue, refine by location or typology, and save your
-          shortlist for private review.
-        </p>
-        <a href="pages/properties.html" class="btn btn--gold">
-          <span>Explore Properties</span>
-          <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
+      <div class="container closing-spread" data-reveal>
+        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 1.35rem;">
+          <span class="eyebrow eyebrow--light">Begin Your Search</span>
+          <h2 class="final-cta__title" id="final-cta-heading" style="text-align: left;">
+            Your next chapter starts with the right place.
+          </h2>
+          <p style="color: var(--ink-inverse-soft); max-width: 44ch;">
+            Explore the complete architectural catalogue, refine by location or typology, and save your
+            shortlist for private review.
+          </p>
+          <a href="pages/properties.html" class="btn btn--gold">
+            <span>Explore Properties</span>
+            <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="closing-spread__frame">
+          <img
+            src="assets/images/prop-house-cedar.jpg"
+            alt="Warm minimalist cedar and concrete family residence illuminated at twilight"
+            width="960"
+            height="600"
+            loading="lazy"
+          />
+        </div>
       </div>
     </section>
   </main>
