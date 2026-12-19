@@ -37,21 +37,8 @@ export function initPropertiesPage() {
   const mobileOpenBtn = document.getElementById('mobile-filter-open');
   const mobileCloseBtn = document.getElementById('mobile-filter-close');
   const filterDrawer = document.getElementById('filter-drawer');
-  const advToggle = document.getElementById('advanced-filter-toggle');
-  const advPanel = document.getElementById('portfolio-advanced-panel');
 
   if (!form || !grid) return;
-
-  advToggle?.addEventListener('click', () => {
-    const isHidden = advPanel?.hasAttribute('hidden');
-    if (isHidden) {
-      advPanel.removeAttribute('hidden');
-      advToggle.setAttribute('aria-expanded', 'true');
-    } else {
-      advPanel?.setAttribute('hidden', '');
-      advToggle.setAttribute('aria-expanded', 'false');
-    }
-  });
 
   let state = readFiltersFromURL();
   let visibleLimit = PAGE_SIZE;
