@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" data-root=".">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EstateHub — Spaces that inspire. Places that belong.</title>
+  <meta
+    name="description"
+    content="Explore curated architectural residences, luxury villas, modern apartments, family houses, and commercial spaces with EstateHub."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Branded Preloader -->
+  <div class="eh-preloader" id="eh-preloader" aria-hidden="true">
+    <div class="eh-preloader__wordmark">EstateHub</div>
+    <div class="eh-preloader__line">
+      <span class="eh-preloader__progress"></span>
+    </div>
+  </div>
+
+  <!-- Shared Navigation -->
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <!-- SECTION 2: CINEMATIC HERO -->
+    <section class="hero" aria-label="Featured Architectural Residence">
+      <div class="hero__media">
+        <img
+          src="assets/images/hero-residence.jpg"
+          alt="Twilight limestone and glass residence surrounded by cypress trees and a tranquil reflecting pool"
+          class="hero__img"
+          data-hero-img
+          width="1920"
+          height="1080"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <div class="hero__copy">
+          <span class="eyebrow eyebrow--light">Architectural Real Estate Portfolio</span>
+          <h1 class="hero__title" data-hero-title>Find a place that feels like yours.</h1>
+          <p class="hero__subtitle" data-hero-sub>
+            Discover exceptional properties and explore spaces designed around the way you want to live.
+          </p>
+          <div class="hero__actions" data-hero-actions>
+            <a href="pages/properties.html" class="btn btn--gold">
+              <span>Explore Properties</span>
+              <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="pages/about.html" class="btn btn--outline-light">
+              <span>Our Curation Philosophy</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__bottom-bar">
+          <form
+            class="hero-search"
+            id="hero-search-form"
+            data-hero-search
+            aria-label="Quick property search"
+          >
+            <div class="hero-search__grid">
+              <div class="field">
+                <label class="field__label" for="hero-location">Location or Keyword</label>
+                <input
+                  class="field__input"
+                  id="hero-location"
+                  name="location"
+                  type="text"
+                  placeholder="City or region..."
+                />
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="hero-category">Property Type</label>
+                <select class="field__select" id="hero-category" name="category">
+                  <option value="">All Categories</option>
+                  <option value="Luxury Villas">Luxury Villas</option>
+                  <option value="Modern Apartments">Modern Apartments</option>
+                  <option value="Family Houses">Family Houses</option>
+                  <option value="Commercial Spaces">Commercial Spaces</option>
+                  <option value="Beachfront Properties">Beachfront Properties</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="hero-price">Maximum Price</label>
+                <select class="field__select" id="hero-price" name="maxPrice">
+                  <option value="">Any Budget</option>
+                  <option value="2000000">Up to $2,000,000</option>
+                  <option value="3500000">Up to $3,500,000</option>
+                  <option value="5000000">Up to $5,000,000</option>
+                  <option value="7000000">Up to $7,000,000</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn--primary hero-search__submit">
+                <span>Search</span>
+                <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="hero-scroll" aria-hidden="true">
+            <span>Scroll</span>
+            <span class="hero-scroll__line"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: BRAND INTRODUCTION -->
+    <section class="section" aria-labelledby="intro-heading">
+      <div class="container editorial-split">
+        <div class="editorial-split__media" data-reveal>
+          <div class="editorial-split__frame media-reveal" data-media-reveal>
+            <img
+              src="assets/images/editorial-atrium.jpg"
+              alt="Sunlit double-height travertine and warm oak atrium with sculptural curved staircase"
+              width="900"
+              height="1200"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="editorial-split__caption">
+            <span>Plate 01 — Material &amp; Light</span>
+            <span>Travertine &amp; White Oak</span>
+          </div>
+        </div>
+
+        <div class="editorial-split__body" data-reveal>
+          <span class="eyebrow">EstateHub Identity</span>
+          <h2 class="section-title" id="intro-heading">More than a property. A place to belong.</h2>
+          <p class="section-lead">
+            EstateHub curates architectural homes and flagship spaces defined by honest materials,
+            quiet proportions, and enduring sense of place. Every residence in this collection is
+            presented with editorial clarity rather than visual noise.
+          </p>
+          <blockquote class="editorial-quote">
+            “Spaces that inspire. Places that belong.”
+          </blockquote>
+          <p style="color: var(--ink-secondary); max-width: 50ch;">
+            Whether framing alpine water through blackened steel or opening a shaded courtyard to the
+            Mediterranean breeze, great architecture changes the rhythm of daily life.
+          </p>
+
+          <div class="metrics-strip">
+            <div>
+              <div class="metric__num">12</div>
+              <div class="metric__label">Curated Sample Residences</div>
+            </div>
+            <div>
+              <div class="metric__num">5</div>
+              <div class="metric__label">Architectural Categories</div>
+            </div>
+            <div>
+              <div class="metric__num">8</div>
+              <div class="metric__label">International Destinations</div>
+            </div>
+          </div>
+
+          <div>
+            <a href="pages/about.html" class="btn btn--ghost">
+              <span>Read the EstateHub Story</span>
+              <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FEATURED PROPERTIES -->
+    <section class="section section--cream" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-header section-header--split" data-reveal>
+          <div>
+            <span class="eyebrow">Selected Portfolio</span>
+            <h2 class="section-title" id="featured-heading">Featured Residences</h2>
+          </div>
+          <a href="pages/properties.html" class="btn btn--outline">
+            <span>View Full Collection</span>
+            <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="property-grid property-grid--3" id="featured-properties-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PROPERTY CATEGORIES -->
+    <section class="section" aria-labelledby="categories-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">By Architectural Typology</span>
+          <h2 class="section-title" id="categories-heading">Explore by Space &amp; Setting</h2>
+          <p class="section-lead">
+            Navigate the collection across five distinct architectural expressions, from coastal
+            sanctuaries to flagship commercial studios.
+          </p>
+        </div>
+
+        <div class="category-mosaic" id="category-mosaic"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FEATURED EXPERIENCE -->
+    <section class="experience-banner" aria-labelledby="experience-heading">
+      <img
+        src="assets/images/pavilion-lake.jpg"
+        alt="Cantilevered timber and glass pavilion overlooking a misty evergreen mountain lake at dusk"
+        class="experience-banner__bg"
+        data-parallax-img
+        width="1920"
+        height="1080"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="experience-banner__scrim" aria-hidden="true"></div>
+      <div class="container">
+        <div class="experience-banner__inner" data-reveal>
+          <span class="eyebrow eyebrow--light">Architectural Atmosphere</span>
+          <h2 class="section-title" id="experience-heading">
+            Discover the extraordinary in the everyday.
+          </h2>
+          <p style="color: var(--ink-inverse-soft); max-width: 44ch;">
+            From dawn reflections across alpine timber pavilions to sunlit urban loggias, explore
+            residences selected for spatial calm and craftsmanship.
+          </p>
+          <a href="pages/properties.html" class="btn btn--gold">
+            <span>Browse All Properties</span>
+            <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: WHY ESTATEHUB -->
+    <section class="section" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="section-header section-header--split" data-reveal>
+          <div>
+            <span class="eyebrow">The EstateHub Standard</span>
+            <h2 class="section-title" id="why-heading">Designed for Considered Discovery</h2>
+          </div>
+          <p class="section-lead">
+            Every interaction is crafted to honor your time—replacing cluttered portals with
+            transparent specifications and tactile clarity.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-item" data-batch-item>
+            <div class="pillar-item__head">
+              <span class="pillar-item__num">01</span>
+              <svg class="pillar-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>
+            </div>
+            <h3 class="pillar-item__title">Curated Property Collection</h3>
+            <p class="pillar-item__text">
+              A focused portfolio of architectural villas, penthouses, family homes, and commercial
+              studios chosen for natural light, material honesty, and setting.
+            </p>
+          </article>
+
+          <article class="pillar-item" data-batch-item>
+            <div class="pillar-item__head">
+              <span class="pillar-item__num">02</span>
+              <svg class="pillar-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <h3 class="pillar-item__title">Easy Property Discovery</h3>
+            <p class="pillar-item__text">
+              Multi-facet filtering by location, typology, budget, and bedrooms updates instantly
+              with URL-synced states and persistent shortlist saving.
+            </p>
+          </article>
+
+          <article class="pillar-item" data-batch-item>
+            <div class="pillar-item__head">
+              <span class="pillar-item__num">03</span>
+              <svg class="pillar-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+            </div>
+            <h3 class="pillar-item__title">Detailed Property Information</h3>
+            <p class="pillar-item__text">
+              Clear reference IDs, metric and imperial floor areas, architectural credits,
+              neighborhood context, and full-screen gallery inspections.
+            </p>
+          </article>
+
+          <article class="pillar-item" data-batch-item>
+            <div class="pillar-item__head">
+              <span class="pillar-item__num">04</span>
+              <svg class="pillar-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3 class="pillar-item__title">Premium Browsing Experience</h3>
+            <p class="pillar-item__text">
+              Calm editorial typography, warm stone surfaces, accessible keyboard controls, and
+              purposeful motion tuned for every screen size.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: TESTIMONIALS -->
+    <section class="section section--cream" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Sample Client Perspectives</span>
+          <h2 class="section-title" id="testimonials-heading">Reflections on Space</h2>
+        </div>
+
+        <div class="testimonial-stage" data-reveal>
+          <blockquote class="testimonial-quote" id="testimonial-quote">
+            “EstateHub presented every home with the restraint and clarity of an architectural monograph. Comparing natural light, proportions, and materials felt effortless.”
+          </blockquote>
+
+          <div class="testimonial-meta">
+            <div>
+              <div class="testimonial-author__name" id="testimonial-author">Elena &amp; Lukas Varga</div>
+              <div class="testimonial-author__role" id="testimonial-role">Sample Client Story — Villa Isola Serena Inquiry</div>
+            </div>
+
+            <div class="testimonial-controls">
+              <span class="tabular-nums" id="testimonial-index" style="font-size: var(--text-xs); color: var(--ink-muted); margin-right: 0.5rem;">01 / 03</span>
+              <button type="button" class="circle-btn" id="testimonial-prev" aria-label="Previous testimonial">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+              </button>
+              <button type="button" class="circle-btn" id="testimonial-next" aria-label="Next testimonial">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: FINAL CTA -->
+    <section class="section section--forest" aria-labelledby="final-cta-heading">
+      <div class="container final-cta" data-reveal>
+        <span class="eyebrow eyebrow--light">Begin Your Search</span>
+        <h2 class="final-cta__title" id="final-cta-heading">
+          Your next chapter starts with the right place.
+        </h2>
+        <p style="color: var(--ink-inverse-soft); max-width: 46ch;">
+          Explore the complete architectural catalogue, refine by location or typology, and save your
+          shortlist for private review.
+        </p>
+        <a href="pages/properties.html" class="btn btn--gold">
+          <span>Explore Properties</span>
+          <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+</body>
+</html>
